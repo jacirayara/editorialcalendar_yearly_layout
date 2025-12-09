@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Wise 2026 Editorial Calendar - Portrait</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --accent: #E31837;
+            --accent-light: rgba(227, 24, 55, 0.08);
+            --accent-medium: rgba(227, 24, 55, 0.15);
+            --dark: #111111;
+            --gray: #666666;
+            --light-gray: #f8f9fa;
+            --border: #e0e0e0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        /* Action Toolbar */
+        .action-toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 8.5in;
+            width: 100%;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: linear-gradient(135deg, #5a5a5a 0%, #3a3a3a 100%);
+            transform: translateY(-2px);
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--accent) 0%, #c41230 100%);
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: linear-gradient(135deg, #ff2a4a 0%, var(--accent) 100%);
+            transform: translateY(-2px);
+        }
+
+        .btn-google {
+            background: linear-gradient(135deg, #4285f4 0%, #2a6dd9 100%);
+            color: white;
+        }
+
+        .btn-google:hover {
+            background: linear-gradient(135deg, #5a9aff 0%, #4285f4 100%);
+            transform: translateY(-2px);
+        }
+
+        .btn-apple {
+            background: linear-gradient(135deg, #333333 0%, #000000 100%);
+            color: white;
+        }
+
+        .btn-apple:hover {
+            background: linear-gradient(135deg, #4a4a4a 0%, #1a1a1a 100%);
+            transform: translateY(-2px);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: linear-gradient(135deg, #34ce57 0%, #28a745 100%);
+            transform: translateY(-2px);
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 1000;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .dropdown-content.show {
+            display: block;
+            animation: dropdownFade 0.2s ease;
+        }
+
+        @keyframes dropdownFade {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.15s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dropdown-item:hover {
+            background: var(--light-gray);
+        }
+
+        .dropdown-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 4px 0;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--dark);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: #28a745;
+        }
+
+        .toast.info {
+            background: #4285f4;
+        }
+
+        .toast svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: modalFade 0.3s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--light-gray);
+        }
+
+        .modal-close svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gray);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .calendar-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-option:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .calendar-option-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-option-icon.google {
+            background: #e8f0fe;
+        }
+
+        .calendar-option-icon.apple {
+            background: #f0f0f0;
+        }
+
+        .calendar-option-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .calendar-option-text h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .calendar-option-text p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            background: var(--light-gray);
+            font-size: 12px;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        .page-container {
+            width: 8.5in;
+            height: 11in;
+            background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+            padding: 0.3in 0.35in;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .page-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, #ff4d6a 50%, var(--accent) 100%);
+        }
+
+        /* --- Header Section --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--dark);
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .logo {
+            height: 42px;
+            object-fit: contain;
+            width: fit-content;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+        }
+
+        .doc-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: var(--gray);
+            padding-left: 2px;
+        }
+
+        .year-section {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .year-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--dark);
+            letter-spacing: -2px;
+            position: relative;
+        }
+
+        .year-display span {
+            color: var(--accent);
+            position: relative;
+        }
+
+        .year-display span::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+            opacity: 0.3;
+            border-radius: 2px;
+        }
+
+        /* --- Main Content Grid --- */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 10px;
+            flex-grow: 1;
+            height: 100%;
+        }
+
+        .month-card {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: 8px;
+            padding: 7px 9px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .month-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .month-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Month Header */
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .month-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.3px;
+        }
+
+        /* The Editorial Topic */
+        .month-topic {
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+            letter-spacing: 0.3px;
+            text-align: center;
+            background: var(--accent);
+            padding: 2px 5px;
+            border-radius: 3px;
+            max-width: 55%;
+            line-height: 1.2;
+            box-shadow: 0 1px 3px rgba(227, 24, 55, 0.3);
+        }
+
+        /* The Event List */
+        .event-list {
+            list-style: none;
+            font-size: 9.5px;
+            color: var(--dark);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+        }
+
+        .event-item {
+            display: flex;
+            justify-content: flex-start;
+            padding: 2px 3px;
+            align-items: center;
+            border-radius: 3px;
+            transition: background 0.15s ease;
+        }
+
+        .event-item:hover {
+            background: var(--light-gray);
+        }
+
+        .event-item.highlight-row {
+            background: var(--accent-light);
+        }
+
+        .event-item.highlight-row:hover {
+            background: var(--accent-medium);
+        }
+
+        .event-date {
+            font-weight: 700;
+            width: 20px;
+            flex-shrink: 0;
+            color: var(--gray);
+            font-size: 9px;
+            font-family: 'Inter', sans-serif;
+            background: var(--light-gray);
+            text-align: center;
+            padding: 2px 3px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+
+        .event-item.highlight-row .event-date {
+            background: var(--accent);
+            color: white;
+        }
+
+        .event-name {
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .event-name.highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: var(--gray);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-badge {
+            background: var(--dark);
+            color: white;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 9px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 3px 10px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .footer a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Decorative Elements */
+        .corner-decoration {
+            position: absolute;
+            bottom: 0.35in;
+            right: 0.4in;
+            width: 50px;
+            height: 50px;
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .corner-decoration::before,
+        .corner-decoration::after {
+            content: '';
+            position: absolute;
+            background: var(--accent);
+        }
+
+        .corner-decoration::before {
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            right: 0;
+        }
+
+        .corner-decoration::after {
+            width: 3px;
+            height: 100%;
+            bottom: 0;
+            right: 0;
+        }
+
+        /* --- Print Specifics --- */
+        @media print {
+            @page {
+                size: 8.5in 11in portrait;
+                margin: 0;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+            .action-toolbar,
+            .toast,
+            .modal-overlay {
+                display: none !important;
+            }
+            .page-container {
+                box-shadow: none;
+                width: 100%;
+                height: 100vh;
+                padding: 0.25in 0.3in;
+                border-radius: 0;
+            }
+            .month-card {
+                box-shadow: none;
+                border: 1px solid var(--border);
+            }
+            .month-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            .month-card::before {
+                opacity: 1;
+            }
+            .footer a {
+                background: none;
+                padding: 0;
+            }
+        }
+
+        /* Responsive adjustments for toolbar */
+        @media (max-width: 768px) {
+            .action-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .action-btn {
+                justify-content: center;
+            }
+            
+            .dropdown-content {
+                left: 0;
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Action Toolbar -->
+    <div class="action-toolbar">
+        <button class="action-btn btn-print" onclick="handlePrint()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            Print Calendar
+        </button>
+
+        <div class="dropdown">
+            <button class="action-btn btn-save" onclick="toggleDropdown('saveDropdown')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Save / Download
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+            <div class="dropdown-content" id="saveDropdown">
+                <button class="dropdown-item" onclick="saveAsPDF()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                    </svg>
+                    Save as PDF
+                </button>
+                <button class="dropdown-item" onclick="saveAsImage()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    Save as Image (PNG)
+                </button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" onclick="downloadICS()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    Download .ICS File
+                </button>
+            </div>
+        </div>
+
+        <button class="action-btn btn-google" onclick="openCalendarModal()">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.5 22h-15A2.5 2.5 0 012 19.5v-15A2.5 2.5 0 014.5 2h15A2.5 2.5 0 0122 4.5v15a2.5 2.5 0 01-2.5 2.5zM4.5 4a.5.5 0 00-.5.5v15a.5.5 0 00.5.5h15a.5.5 0 00.5-.5v-15a.5.5 0 00-.5-.5h-15zM8 11h8v2H8v-2zm0 4h5v2H8v-2z"/>
+            </svg>
+            Add to Calendar
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal-overlay" id="calendarModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add to Calendar</h3>
+                <button class="modal-close" onclick="closeCalendarModal()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-option" onclick="addToGoogleCalendar()">
+                    <div class="calendar-option-icon google">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                    </div>
+                    <div class="calendar-option-text">
+                        <h4>Google Calendar</h4>
+                        <p>Add all events to your Google Calendar</p>
+                    </div>
+                </div>
+                <div class="calendar-option" onclick="addToAppleCalendar()">
+                    <div class="calendar-option-icon apple">
+                        <svg viewBox="0 0 24 24" fill="#000">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                    </div>
+                    <div class="calendar-option-text">
+                        <h4>Apple Calendar</h4>
+                        <p>Download .ICS file for Apple Calendar</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                All 2026 editorial calendar events will be added to your selected calendar
+            </div>
+        </div>
+    </div>
+
+    <div class="page-container" id="calendarContent">
+        
+        <header class="header">
+            <div class="brand-section">
+                <img src="https://github.com/jacirayara/Image/blob/main/News%20Wise.png?raw=true" alt="Newswise" class="logo">
+                <div class="doc-title">Editorial Calendar</div>
+            </div>
+            <div class="year-section">
+                <div class="year-display">20<span>26</span></div>
+            </div>
+        </header>
+
+        <div class="calendar-grid">
+
+            <!-- January -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">January</div>
+                    <div class="month-topic">Cervical Health</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item highlight-row"><span class="event-date">01</span><span class="event-name highlight">New Year's Day</span></li>
+                    <li class="event-item"><span class="event-date">06</span><span class="event-name">CES Begins</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">19</span><span class="event-name highlight">MLK Jr. Day</span></li>
+                    <li class="event-item"><span class="event-date">22</span><span class="event-name">Sundance Film Fest</span></li>
+                    <li class="event-item"><span class="event-date">25</span><span class="event-name">Lunar New Year</span></li>
+                    <li class="event-item"><span class="event-date">27</span><span class="event-name">Intl. Holocaust Day</span></li>
+                </ul>
+            </div>
+
+            <!-- February -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">February</div>
+                    <div class="month-topic">Black History</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item"><span class="event-date">04</span><span class="event-name">World Cancer Day</span></li>
+                    <li class="event-item"><span class="event-date">06</span><span class="event-name">Winter Olympics Start</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">08</span><span class="event-name highlight">Super Bowl LX</span></li>
+                    <li class="event-item"><span class="event-date">11</span><span class="event-name">Women in Science</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">14</span><span class="event-name highlight">Valentine's Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">16</span><span class="event-name highlight">Presidents' Day</span></li>
+                </ul>
+            </div>
+
+            <!-- March -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">March</div>
+                    <div class="month-topic">Women's Hist / Nutrition</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item highlight-row"><span class="event-date">08</span><span class="event-name highlight">Intl. Women's Day</span></li>
+                    <li class="event-item"><span class="event-date">09</span><span class="event-name">SXSW / Ramadan Ends</span></li>
+                    <li class="event-item"><span class="event-date">14</span><span class="event-name">Pi Day</span></li>
+                    <li class="event-item"><span class="event-date">17</span><span class="event-name">St. Patrick's Day</span></li>
+                    <li class="event-item"><span class="event-date">20</span><span class="event-name">Spring Equinox</span></li>
+                    <li class="event-item"><span class="event-date">22</span><span class="event-name">World Water Day</span></li>
+                </ul>
+            </div>
+
+            <!-- April -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">April</div>
+                    <div class="month-topic">Autism / Stress Aware.</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item highlight-row"><span class="event-date">02</span><span class="event-name highlight">Autism Awareness</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">05</span><span class="event-name highlight">Easter</span></li>
+                    <li class="event-item"><span class="event-date">07</span><span class="event-name">World Health Day</span></li>
+                    <li class="event-item"><span class="event-date">15</span><span class="event-name">Tax Day (US)</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">22</span><span class="event-name highlight">Earth Day</span></li>
+                    <li class="event-item"><span class="event-date">23</span><span class="event-name">Passover Ends</span></li>
+                </ul>
+            </div>
+
+            <!-- May -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">May</div>
+                    <div class="month-topic">Mental Health</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item"><span class="event-date">01</span><span class="event-name">Melanoma Monday</span></li>
+                    <li class="event-item"><span class="event-date">05</span><span class="event-name">Cinco de Mayo</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">10</span><span class="event-name highlight">Mother's Day</span></li>
+                    <li class="event-item"><span class="event-date">12</span><span class="event-name">Intl. Nurses Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">25</span><span class="event-name highlight">Memorial Day</span></li>
+                    <li class="event-item"><span class="event-date">31</span><span class="event-name">No Tobacco Day</span></li>
+                </ul>
+            </div>
+
+            <!-- June -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">June</div>
+                    <div class="month-topic">Pride / Environment</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item"><span class="event-date">05</span><span class="event-name">World Environment</span></li>
+                    <li class="event-item"><span class="event-date">08</span><span class="event-name">World Oceans Day</span></li>
+                    <li class="event-item"><span class="event-date">11</span><span class="event-name">FIFA World Cup Start</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">19</span><span class="event-name highlight">Juneteenth</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">21</span><span class="event-name highlight">Father's Day</span></li>
+                    <li class="event-item"><span class="event-date">29</span><span class="event-name">Pride Day</span></li>
+                </ul>
+            </div>
+
+            <!-- July -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">July</div>
+                    <div class="month-topic">UV Safety</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item highlight-row"><span class="event-date">04</span><span class="event-name highlight">Independence Day</span></li>
+                    <li class="event-item"><span class="event-date">14</span><span class="event-name">Bastille Day</span></li>
+                    <li class="event-item"><span class="event-date">18</span><span class="event-name">Nelson Mandela Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">19</span><span class="event-name highlight">World Cup Final</span></li>
+                    <li class="event-item"><span class="event-date">24</span><span class="event-name">Self Care Day</span></li>
+                    <li class="event-item"><span class="event-date">28</span><span class="event-name">Hepatitis Day</span></li>
+                </ul>
+            </div>
+
+            <!-- August -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">August</div>
+                    <div class="month-topic">Immunization</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item"><span class="event-date">09</span><span class="event-name">Indigenous Peoples</span></li>
+                    <li class="event-item"><span class="event-date">12</span><span class="event-name">Intl. Youth Day</span></li>
+                    <li class="event-item"><span class="event-date">19</span><span class="event-name">World Humanitarian</span></li>
+                    <li class="event-item"><span class="event-date">21</span><span class="event-name">Senior Citizens Day</span></li>
+                    <li class="event-item"><span class="event-date">26</span><span class="event-name">Women's Equality</span></li>
+                    <li class="event-item"><span class="event-date">31</span><span class="event-name">Overdose Awareness</span></li>
+                </ul>
+            </div>
+
+            <!-- September -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">September</div>
+                    <div class="month-topic">Child Obesity</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item highlight-row"><span class="event-date">07</span><span class="event-name highlight">Labor Day</span></li>
+                    <li class="event-item"><span class="event-date">10</span><span class="event-name">Suicide Prevention</span></li>
+                    <li class="event-item"><span class="event-date">15</span><span class="event-name">Democracy Day</span></li>
+                    <li class="event-item"><span class="event-date">18</span><span class="event-name">Equal Pay Day</span></li>
+                    <li class="event-item"><span class="event-date">21</span><span class="event-name">Intl. Peace Day</span></li>
+                    <li class="event-item"><span class="event-date">29</span><span class="event-name">World Heart Day</span></li>
+                </ul>
+            </div>
+
+            <!-- October -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">October</div>
+                    <div class="month-topic">Breast Cancer</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item"><span class="event-date">05</span><span class="event-name">World Teachers Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">10</span><span class="event-name highlight">Mental Health Day</span></li>
+                    <li class="event-item"><span class="event-date">11</span><span class="event-name">Coming Out Day</span></li>
+                    <li class="event-item"><span class="event-date">12</span><span class="event-name">Indigenous Peoples</span></li>
+                    <li class="event-item"><span class="event-date">16</span><span class="event-name">World Food Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">31</span><span class="event-name highlight">Halloween / Diwali</span></li>
+                </ul>
+            </div>
+
+            <!-- November -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">November</div>
+                    <div class="month-topic">Diabetes / Climate</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item highlight-row"><span class="event-date">03</span><span class="event-name highlight">US Elections</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">11</span><span class="event-name highlight">Veterans Day / COP</span></li>
+                    <li class="event-item"><span class="event-date">13</span><span class="event-name">World Kindness</span></li>
+                    <li class="event-item"><span class="event-date">14</span><span class="event-name">World Diabetes Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">26</span><span class="event-name highlight">Thanksgiving</span></li>
+                    <li class="event-item"><span class="event-date">27</span><span class="event-name">Black Friday</span></li>
+                </ul>
+            </div>
+
+            <!-- December -->
+            <div class="month-card">
+                <div class="month-header">
+                    <div class="month-name">December</div>
+                    <div class="month-topic">Winter Holidays</div>
+                </div>
+                <ul class="event-list">
+                    <li class="event-item"><span class="event-date">01</span><span class="event-name">World AIDS Day</span></li>
+                    <li class="event-item"><span class="event-date">03</span><span class="event-name">Persons w/ Disabilities</span></li>
+                    <li class="event-item"><span class="event-date">10</span><span class="event-name">Human Rights Day</span></li>
+                    <li class="event-item"><span class="event-date">24</span><span class="event-name">Christmas Eve</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">25</span><span class="event-name highlight">Christmas Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">31</span><span class="event-name highlight">New Year's Eve</span></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <div class="footer-left">
+                <span class="footer-badge">2026</span>
+                <span>&copy; News Wise. All Rights Reserved.</span>
+            </div>
+            <a href="https://www.newswise.com">www.newswise.com</a>
+        </footer>
+
+        <div class="corner-decoration"></div>
+
+    </div>
+
+    <script>
+        // Calendar Events Data
+        const calendarEvents = [
+            // January
+            { date: '2026-01-01', title: "New Year's Day", description: 'Cervical Health Awareness Month' },
+            { date: '2026-01-06', title: 'CES Begins', description: 'Consumer Electronics Show' },
+            { date: '2026-01-19', title: 'MLK Jr. Day', description: 'Martin Luther King Jr. Day' },
+            { date: '2026-01-22', title: 'Sundance Film Festival', description: 'Film Festival Begins' },
+            { date: '2026-01-25', title: 'Lunar New Year', description: 'Year of the Horse' },
+            { date: '2026-01-27', title: 'International Holocaust Remembrance Day', description: 'Memorial Day' },
+            
+            // February
+            { date: '2026-02-04', title: 'World Cancer Day', description: 'Black History Month' },
+            { date: '2026-02-06', title: 'Winter Olympics Start', description: 'Milano Cortina 2026' },
+            { date: '2026-02-08', title: 'Super Bowl LX', description: 'NFL Championship' },
+            { date: '2026-02-11', title: 'International Day of Women and Girls in Science', description: 'STEM Awareness' },
+            { date: '2026-02-14', title: "Valentine's Day", description: 'Day of Love' },
+            { date: '2026-02-16', title: "Presidents' Day", description: 'Federal Holiday' },
+            
+            // March
+            { date: '2026-03-08', title: "International Women's Day", description: "Women's History Month" },
+            { date: '2026-03-09', title: 'SXSW Begins', description: 'South by Southwest Festival' },
+            { date: '2026-03-14', title: 'Pi Day', description: 'Mathematics Celebration' },
+            { date: '2026-03-17', title: "St. Patrick's Day", description: 'Irish Heritage' },
+            { date: '2026-03-20', title: 'Spring Equinox', description: 'First Day of Spring' },
+            { date: '2026-03-22', title: 'World Water Day', description: 'Water Conservation' },
+            
+            // April
+            { date: '2026-04-02', title: 'World Autism Awareness Day', description: 'Autism Awareness Month' },
+            { date: '2026-04-05', title: 'Easter Sunday', description: 'Christian Holiday' },
+            { date: '2026-04-07', title: 'World Health Day', description: 'WHO Initiative' },
+            { date: '2026-04-15', title: 'Tax Day', description: 'US Tax Deadline' },
+            { date: '2026-04-22', title: 'Earth Day', description: 'Environmental Awareness' },
+            { date: '2026-04-23', title: 'Passover Ends', description: 'Jewish Holiday' },
+            
+            // May
+            { date: '2026-05-01', title: 'Melanoma Monday', description: 'Mental Health Month' },
+            { date: '2026-05-05', title: 'Cinco de Mayo', description: 'Mexican Heritage' },
+            { date: '2026-05-10', title: "Mother's Day", description: 'Celebrating Mothers' },
+            { date: '2026-05-12', title: 'International Nurses Day', description: 'Healthcare Workers' },
+            { date: '2026-05-25', title: 'Memorial Day', description: 'Federal Holiday' },
+            { date: '2026-05-31', title: 'World No Tobacco Day', description: 'Health Awareness' },
+            
+            // June
+            { date: '2026-06-05', title: 'World Environment Day', description: 'Pride Month' },
+            { date: '2026-06-08', title: 'World Oceans Day', description: 'Ocean Conservation' },
+            { date: '2026-06-11', title: 'FIFA World Cup Starts', description: 'USA, Canada, Mexico' },
+            { date: '2026-06-19', title: 'Juneteenth', description: 'Federal Holiday' },
+            { date: '2026-06-21', title: "Father's Day", description: 'Celebrating Fathers' },
+            { date: '2026-06-29', title: 'Pride Day', description: 'LGBTQ+ Celebration' },
+            
+            // July
+            { date: '2026-07-04', title: 'Independence Day', description: 'UV Safety Month' },
+            { date: '2026-07-14', title: 'Bastille Day', description: 'French National Day' },
+            { date: '2026-07-18', title: 'Nelson Mandela International Day', description: 'Human Rights' },
+            { date: '2026-07-19', title: 'FIFA World Cup Final', description: 'Championship Match' },
+            { date: '2026-07-24', title: 'International Self Care Day', description: 'Wellness' },
+            { date: '2026-07-28', title: 'World Hepatitis Day', description: 'Health Awareness' },
+            
+            // August
+            { date: '2026-08-09', title: 'International Day of Indigenous Peoples', description: 'Immunization Month' },
+            { date: '2026-08-12', title: 'International Youth Day', description: 'Youth Empowerment' },
+            { date: '2026-08-19', title: 'World Humanitarian Day', description: 'Aid Workers' },
+            { date: '2026-08-21', title: 'Senior Citizens Day', description: 'Elder Care' },
+            { date: '2026-08-26', title: "Women's Equality Day", description: 'Equal Rights' },
+            { date: '2026-08-31', title: 'International Overdose Awareness Day', description: 'Drug Prevention' },
+            
+            // September
+            { date: '2026-09-07', title: 'Labor Day', description: 'Childhood Obesity Month' },
+            { date: '2026-09-10', title: 'World Suicide Prevention Day', description: 'Mental Health' },
+            { date: '2026-09-15', title: 'International Day of Democracy', description: 'Civic Engagement' },
+            { date: '2026-09-18', title: 'Equal Pay Day', description: 'Wage Equality' },
+            { date: '2026-09-21', title: 'International Day of Peace', description: 'World Peace' },
+            { date: '2026-09-29', title: 'World Heart Day', description: 'Cardiovascular Health' },
+            
+            // October
+            { date: '2026-10-05', title: 'World Teachers Day', description: 'Breast Cancer Month' },
+            { date: '2026-10-10', title: 'World Mental Health Day', description: 'Mental Wellness' },
+            { date: '2026-10-11', title: 'National Coming Out Day', description: 'LGBTQ+ Awareness' },
+            { date: '2026-10-12', title: 'Indigenous Peoples Day', description: 'Native Heritage' },
+            { date: '2026-10-16', title: 'World Food Day', description: 'Food Security' },
+            { date: '2026-10-31', title: 'Halloween / Diwali', description: 'Celebrations' },
+            
+            // November
+            { date: '2026-11-03', title: 'US Election Day', description: 'Diabetes Month' },
+            { date: '2026-11-11', title: 'Veterans Day', description: 'Military Service' },
+            { date: '2026-11-13', title: 'World Kindness Day', description: 'Compassion' },
+            { date: '2026-11-14', title: 'World Diabetes Day', description: 'Health Awareness' },
+            { date: '2026-11-26', title: 'Thanksgiving', description: 'Federal Holiday' },
+            { date: '2026-11-27', title: 'Black Friday', description: 'Shopping Event' },
+            
+            // December
+            { date: '2026-12-01', title: 'World AIDS Day', description: 'Winter Holidays' },
+            { date: '2026-12-03', title: 'International Day of Persons with Disabilities', description: 'Accessibility' },
+            { date: '2026-12-10', title: 'Human Rights Day', description: 'Universal Rights' },
+            { date: '2026-12-24', title: 'Christmas Eve', description: 'Holiday Celebration' },
+            { date: '2026-12-25', title: 'Christmas Day', description: 'Federal Holiday' },
+            { date: '2026-12-31', title: "New Year's Eve", description: 'Year End Celebration' }
+        ];
+
+        // Toggle Dropdown
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            const isOpen = dropdown.classList.contains('show');
+            
+            // Close all dropdowns first
+            document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
+            
+            if (!isOpen) {
+                dropdown.classList.add('show');
+            }
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
+            }
+        });
+
+        // Show Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.className = 'toast ' + type;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Print Handler
+        function handlePrint() {
+            showToast('Opening print dialog...', 'info');
+            setTimeout(() => {
+                window.print();
+            }, 300);
+        }
+
+        // Save as PDF (using print dialog)
+        function saveAsPDF() {
+            toggleDropdown('saveDropdown');
+            showToast('Select "Save as PDF" in print dialog', 'info');
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        }
+
+        // Save as Image
+        function saveAsImage() {
+            toggleDropdown('saveDropdown');
+            showToast('Preparing image download...', 'info');
+            
+            // Using html2canvas approach - for production, include the library
+            // For now, we'll use a canvas-based approach
+            const element = document.getElementById('calendarContent');
+            
+            // Create a simple notification since html2canvas isn't loaded
+            setTimeout(() => {
+                // Alternative: Open in new window for manual screenshot
+                const newWindow = window.open('', '_blank');
+                newWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>News Wise 2026 Calendar - Save as Image</title>
+                        <style>
+                            body { 
+                                font-family: Arial, sans-serif; 
+                                padding: 40px; 
+                                text-align: center;
+                                background: #f5f5f5;
+                            }
+                            .instructions {
+                                background: white;
+                                padding: 30px;
+                                border-radius: 12px;
+                                max-width: 500px;
+                                margin: 0 auto;
+                                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                            }
+                            h2 { color: #E31837; margin-bottom: 20px; }
+                            p { color: #666; line-height: 1.6; margin: 10px 0; }
+                            .shortcut { 
+                                background: #333; 
+                                color: white; 
+                                padding: 8px 16px; 
+                                border-radius: 6px; 
+                                display: inline-block;
+                                font-family: monospace;
+                                margin: 5px;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="instructions">
+                            <h2>📸 Save as Image</h2>
+                            <p>To save the calendar as an image:</p>
+                            <p><strong>Windows:</strong> <span class="shortcut">Win + Shift + S</span></p>
+                            <p><strong>Mac:</strong> <span class="shortcut">Cmd + Shift + 4</span></p>
+                            <p>Then select the calendar area to capture.</p>
+                            <p style="margin-top: 20px; font-size: 14px;">
+                                Or use your browser's screenshot extension for a full-page capture.
+                            </p>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                showToast('Screenshot instructions opened', 'success');
+            }, 300);
+        }
+
+        // Generate ICS Content
+        function generateICSContent() {
+            let icsContent = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//News Wise//Editorial Calendar 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:News Wise 2026 Editorial Calendar
+X-WR-TIMEZONE:America/New_York
+`;
+
+            calendarEvents.forEach((event, index) => {
+                const dateStr = event.date.replace(/-/g, '');
+                const uid = `newswise-2026-${index}@newswise.com`;
+                
+                icsContent += `BEGIN:VEVENT
+DTSTART;VALUE=DATE:${dateStr}
+DTEND;VALUE=DATE:${dateStr}
+DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z
+UID:${uid}
+SUMMARY:${event.title}
+DESCRIPTION:${event.description} - News Wise Editorial Calendar 2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+`;
+            });
+
+            icsContent += 'END:VCALENDAR';
+            return icsContent;
+        }
+
+        // Download ICS File
+        function downloadICS() {
+            toggleDropdown('saveDropdown');
+            
+            const icsContent = generateICSContent();
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'NewsWise_2026_Editorial_Calendar.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+            
+            showToast('Calendar file downloaded!', 'success');
+        }
+
+        // Open Calendar Modal
+        function openCalendarModal() {
+            document.getElementById('calendarModal').classList.add('show');
+        }
+
+        // Close Calendar Modal
+        function closeCalendarModal() {
+            document.getElementById('calendarModal').classList.remove('show');
+        }
+
+        // Close modal when clicking overlay
+        document.getElementById('calendarModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCalendarModal();
+            }
+        });
+
+        // Add to Google Calendar
+        function addToGoogleCalendar() {
+            closeCalendarModal();
+            
+            // For multiple events, we'll open Google Calendar with instructions
+            // or add the first major event as an example
+            
+            const firstEvent = calendarEvents[0];
+            const startDate = firstEvent.date.replace(/-/g, '');
+            
+            // Create Google Calendar URL for batch import suggestion
+            const googleCalUrl = `https://calendar.google.com/calendar/r/settings/export`;
+            
+            // Show instructions and download ICS
+            showToast('Downloading calendar for Google import...', 'info');
+            
+            setTimeout(() => {
+                downloadICS();
+                
+                // Open instructions
+                const instructionsWindow = window.open('', '_blank', 'width=600,height=500');
+                instructionsWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Import to Google Calendar</title>
+                        <style>
+                            body { 
+                                font-family: 'Segoe UI', Arial, sans-serif; 
+                                padding: 40px; 
+                                background: linear-gradient(135deg, #4285f4 0%, #2a6dd9 100%);
+                                min-height: 100vh;
+                                margin: 0;
+                            }
+                            .card {
+                                background: white;
+                                padding: 40px;
+                                border-radius: 16px;
+                                max-width: 500px;
+                                margin: 0 auto;
+                                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                            }
+                            h2 { 
+                                color: #4285f4; 
+                                margin-bottom: 24px;
+                                display: flex;
+                                align-items: center;
+                                gap: 12px;
+                            }
+                            .steps { 
+                                background: #f8f9fa;
+                                padding: 24px;
+                                border-radius: 12px;
+                                margin: 20px 0;
+                            }
+                            .step {
+                                display: flex;
+                                gap: 16px;
+                                margin: 16px 0;
+                                align-items: flex-start;
+                            }
+                            .step-num {
+                                background: #4285f4;
+                                color: white;
+                                width: 28px;
+                                height: 28px;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                font-weight: bold;
+                                flex-shrink: 0;
+                            }
+                            .step-text { color: #333; line-height: 1.5; }
+                            .btn {
+                                display: inline-block;
+                                background: #4285f4;
+                                color: white;
+                                padding: 14px 28px;
+                                border-radius: 8px;
+                                text-decoration: none;
+                                font-weight: 600;
+                                margin-top: 16px;
+                                transition: background 0.2s;
+                            }
+                            .btn:hover { background: #2a6dd9; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="card">
+                            <h2>
+                                <svg width="32" height="32" viewBox="0 0 24 24">
+                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                </svg>
+                                Import to Google Calendar
+                            </h2>
+                            <div class="steps">
+                                <div class="step">
+                                    <span class="step-num">1</span>
+                                    <span class="step-text">The .ICS file has been downloaded to your computer</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-num">2</span>
+                                    <span class="step-text">Open Google Calendar in your browser</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-num">3</span>
+                                    <span class="step-text">Click the ⚙️ Settings gear icon → "Settings"</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-num">4</span>
+                                    <span class="step-text">Select "Import & Export" from the left menu</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-num">5</span>
+                                    <span class="step-text">Click "Select file from your computer" and choose the downloaded .ICS file</span>
+                                </div>
+                                <div class="step">
+                                    <span class="step-num">6</span>
+                                    <span class="step-text">Click "Import" - All 72 events will be added!</span>
+                                </div>
+                            </div>
+                            <a href="https://calendar.google.com/calendar/r/settings/export" target="_blank" class="btn">
+                                Open Google Calendar Settings →
+                            </a>
+                        </div>
+                    </body>
+                    </html>
+                `);
+            }, 500);
+        }
+
+        // Add to Apple Calendar
+        function addToAppleCalendar() {
+            closeCalendarModal();
+            showToast('Downloading calendar for Apple Calendar...', 'info');
+            
+            setTimeout(() => {
+                downloadICS();
+                showToast('Double-click the .ICS file to add to Apple Calendar', 'success');
+            }, 300);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Escape to close modal
+            if (e.key === 'Escape') {
+                closeCalendarModal();
+                document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
+            }
+            
+            // Ctrl/Cmd + P for print
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                handlePrint();
+            }
+            
+            // Ctrl/Cmd + S for save
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                saveAsPDF();
+            }
+        });
+    </script>
+</body>
+</html>
