@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News Wise 2026 Editorial Calendar - Portrait</title>
+    <title>News Wise 2026 Editorial Calendar</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -65,12 +65,6 @@
             box-shadow: var(--shadow-md);
         }
 
-        .action-btn svg {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-        }
-
         .btn-print {
             background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
             color: white;
@@ -98,26 +92,6 @@
 
         .btn-google:hover {
             background: linear-gradient(135deg, #5a9aff 0%, #4285f4 100%);
-            transform: translateY(-2px);
-        }
-
-        .btn-apple {
-            background: linear-gradient(135deg, #333333 0%, #000000 100%);
-            color: white;
-        }
-
-        .btn-apple:hover {
-            background: linear-gradient(135deg, #4a4a4a 0%, #1a1a1a 100%);
-            transform: translateY(-2px);
-        }
-
-        .btn-download {
-            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
-            color: white;
-        }
-
-        .btn-download:hover {
-            background: linear-gradient(135deg, #34ce57 0%, #28a745 100%);
             transform: translateY(-2px);
         }
 
@@ -172,11 +146,6 @@
             background: var(--light-gray);
         }
 
-        .dropdown-item svg {
-            width: 20px;
-            height: 20px;
-        }
-
         .dropdown-divider {
             height: 1px;
             background: var(--border);
@@ -215,11 +184,6 @@
 
         .toast.info {
             background: #4285f4;
-        }
-
-        .toast svg {
-            width: 20px;
-            height: 20px;
         }
 
         /* Modal */
@@ -290,12 +254,6 @@
             background: var(--light-gray);
         }
 
-        .modal-close svg {
-            width: 24px;
-            height: 24px;
-            color: var(--gray);
-        }
-
         .modal-body {
             padding: 24px;
         }
@@ -359,6 +317,7 @@
             text-align: center;
         }
 
+        /* --- Page Container --- */
         .page-container {
             width: 8.5in;
             height: 11in;
@@ -739,7 +698,7 @@
     <!-- Action Toolbar -->
     <div class="action-toolbar">
         <button class="action-btn btn-print" onclick="handlePrint()">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
             </svg>
             Print Calendar
@@ -747,39 +706,19 @@
 
         <div class="dropdown">
             <button class="action-btn btn-save" onclick="toggleDropdown('saveDropdown')">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                 </svg>
                 Save / Download
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
             </button>
             <div class="dropdown-content" id="saveDropdown">
-                <button class="dropdown-item" onclick="saveAsPDF()">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                    </svg>
-                    Save as PDF
-                </button>
-                <button class="dropdown-item" onclick="saveAsImage()">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    Save as Image (PNG)
-                </button>
-                <div class="dropdown-divider"></div>
-                <button class="dropdown-item" onclick="downloadICS()">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    Download .ICS File
-                </button>
+                <button class="dropdown-item" onclick="saveAsPDF()">Save as PDF</button>
+                <button class="dropdown-item" onclick="downloadICS()">Download .ICS File</button>
             </div>
         </div>
 
         <button class="action-btn btn-google" onclick="openCalendarModal()">
-            <svg viewBox="0 0 24 24" fill="currentColor">
+            <svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19.5 22h-15A2.5 2.5 0 012 19.5v-15A2.5 2.5 0 014.5 2h15A2.5 2.5 0 0122 4.5v15a2.5 2.5 0 01-2.5 2.5zM4.5 4a.5.5 0 00-.5.5v15a.5.5 0 00.5.5h15a.5.5 0 00.5-.5v-15a.5.5 0 00-.5-.5h-15zM8 11h8v2H8v-2zm0 4h5v2H8v-2z"/>
             </svg>
             Add to Calendar
@@ -788,9 +727,6 @@
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-        </svg>
         <span id="toastMessage">Action completed!</span>
     </div>
 
@@ -800,7 +736,7 @@
             <div class="modal-header">
                 <h3 class="modal-title">Add to Calendar</h3>
                 <button class="modal-close" onclick="closeCalendarModal()">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg style="width:24px;height:24px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
@@ -832,9 +768,6 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                All 2026 editorial calendar events will be added to your selected calendar
-            </div>
         </div>
     </div>
 
@@ -860,10 +793,10 @@
                 </div>
                 <ul class="event-list">
                     <li class="event-item highlight-row"><span class="event-date">01</span><span class="event-name highlight">New Year's Day</span></li>
-                    <li class="event-item"><span class="event-date">06</span><span class="event-name">CES Begins</span></li>
+                    <li class="event-item"><span class="event-date">06</span><span class="event-name">CES Las Vegas (6-9)</span></li>
                     <li class="event-item highlight-row"><span class="event-date">19</span><span class="event-name highlight">MLK Jr. Day</span></li>
-                    <li class="event-item"><span class="event-date">22</span><span class="event-name">Sundance Film Fest</span></li>
-                    <li class="event-item"><span class="event-date">25</span><span class="event-name">Lunar New Year</span></li>
+                    <li class="event-item"><span class="event-date">22</span><span class="event-name">Sundance Film Festival</span></li>
+                    <li class="event-item"><span class="event-date">25</span><span class="event-name">Data Privacy Day Week</span></li>
                     <li class="event-item"><span class="event-date">27</span><span class="event-name">Intl. Holocaust Day</span></li>
                 </ul>
             </div>
@@ -878,9 +811,9 @@
                     <li class="event-item"><span class="event-date">04</span><span class="event-name">World Cancer Day</span></li>
                     <li class="event-item"><span class="event-date">06</span><span class="event-name">Winter Olympics Start</span></li>
                     <li class="event-item highlight-row"><span class="event-date">08</span><span class="event-name highlight">Super Bowl LX</span></li>
-                    <li class="event-item"><span class="event-date">11</span><span class="event-name">Women in Science</span></li>
-                    <li class="event-item highlight-row"><span class="event-date">14</span><span class="event-name highlight">Valentine's Day</span></li>
                     <li class="event-item highlight-row"><span class="event-date">16</span><span class="event-name highlight">Presidents' Day</span></li>
+                    <li class="event-item"><span class="event-date">17</span><span class="event-name">Lunar New Year / Ramadan</span></li>
+                    <li class="event-item"><span class="event-date">18</span><span class="event-name">Ash Wednesday</span></li>
                 </ul>
             </div>
 
@@ -888,13 +821,13 @@
             <div class="month-card">
                 <div class="month-header">
                     <div class="month-name">March</div>
-                    <div class="month-topic">Women's Hist / Nutrition</div>
+                    <div class="month-topic">Women's History</div>
                 </div>
                 <ul class="event-list">
                     <li class="event-item highlight-row"><span class="event-date">08</span><span class="event-name highlight">Intl. Women's Day</span></li>
-                    <li class="event-item"><span class="event-date">09</span><span class="event-name">SXSW / Ramadan Ends</span></li>
-                    <li class="event-item"><span class="event-date">14</span><span class="event-name">Pi Day</span></li>
+                    <li class="event-item"><span class="event-date">13</span><span class="event-name">SXSW Begins (Est)</span></li>
                     <li class="event-item"><span class="event-date">17</span><span class="event-name">St. Patrick's Day</span></li>
+                    <li class="event-item"><span class="event-date">19</span><span class="event-name">Eid al-Fitr (End Ramadan)</span></li>
                     <li class="event-item"><span class="event-date">20</span><span class="event-name">Spring Equinox</span></li>
                     <li class="event-item"><span class="event-date">22</span><span class="event-name">World Water Day</span></li>
                 </ul>
@@ -904,15 +837,15 @@
             <div class="month-card">
                 <div class="month-header">
                     <div class="month-name">April</div>
-                    <div class="month-topic">Autism / Stress Aware.</div>
+                    <div class="month-topic">Autism Awareness</div>
                 </div>
                 <ul class="event-list">
-                    <li class="event-item highlight-row"><span class="event-date">02</span><span class="event-name highlight">Autism Awareness</span></li>
-                    <li class="event-item highlight-row"><span class="event-date">05</span><span class="event-name highlight">Easter</span></li>
+                    <li class="event-item"><span class="event-date">01</span><span class="event-name">April Fool's / Passover</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">05</span><span class="event-name highlight">Easter Sunday</span></li>
                     <li class="event-item"><span class="event-date">07</span><span class="event-name">World Health Day</span></li>
                     <li class="event-item"><span class="event-date">15</span><span class="event-name">Tax Day (US)</span></li>
                     <li class="event-item highlight-row"><span class="event-date">22</span><span class="event-name highlight">Earth Day</span></li>
-                    <li class="event-item"><span class="event-date">23</span><span class="event-name">Passover Ends</span></li>
+                    <li class="event-item"><span class="event-date">30</span><span class="event-name">Jazz Day</span></li>
                 </ul>
             </div>
 
@@ -923,12 +856,12 @@
                     <div class="month-topic">Mental Health</div>
                 </div>
                 <ul class="event-list">
-                    <li class="event-item"><span class="event-date">01</span><span class="event-name">Melanoma Monday</span></li>
+                    <li class="event-item"><span class="event-date">04</span><span class="event-name">Star Wars Day</span></li>
                     <li class="event-item"><span class="event-date">05</span><span class="event-name">Cinco de Mayo</span></li>
                     <li class="event-item highlight-row"><span class="event-date">10</span><span class="event-name highlight">Mother's Day</span></li>
                     <li class="event-item"><span class="event-date">12</span><span class="event-name">Intl. Nurses Day</span></li>
+                    <li class="event-item"><span class="event-date">16</span><span class="event-name">Cannes Film Festival</span></li>
                     <li class="event-item highlight-row"><span class="event-date">25</span><span class="event-name highlight">Memorial Day</span></li>
-                    <li class="event-item"><span class="event-date">31</span><span class="event-name">No Tobacco Day</span></li>
                 </ul>
             </div>
 
@@ -940,10 +873,10 @@
                 </div>
                 <ul class="event-list">
                     <li class="event-item"><span class="event-date">05</span><span class="event-name">World Environment</span></li>
-                    <li class="event-item"><span class="event-date">08</span><span class="event-name">World Oceans Day</span></li>
-                    <li class="event-item"><span class="event-date">11</span><span class="event-name">FIFA World Cup Start</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">11</span><span class="event-name highlight">FIFA World Cup Start</span></li>
                     <li class="event-item highlight-row"><span class="event-date">19</span><span class="event-name highlight">Juneteenth</span></li>
                     <li class="event-item highlight-row"><span class="event-date">21</span><span class="event-name highlight">Father's Day</span></li>
+                    <li class="event-item"><span class="event-date">26</span><span class="event-name">Tour de France (Est)</span></li>
                     <li class="event-item"><span class="event-date">29</span><span class="event-name">Pride Day</span></li>
                 </ul>
             </div>
@@ -959,8 +892,8 @@
                     <li class="event-item"><span class="event-date">14</span><span class="event-name">Bastille Day</span></li>
                     <li class="event-item"><span class="event-date">18</span><span class="event-name">Nelson Mandela Day</span></li>
                     <li class="event-item highlight-row"><span class="event-date">19</span><span class="event-name highlight">World Cup Final</span></li>
-                    <li class="event-item"><span class="event-date">24</span><span class="event-name">Self Care Day</span></li>
-                    <li class="event-item"><span class="event-date">28</span><span class="event-name">Hepatitis Day</span></li>
+                    <li class="event-item"><span class="event-date">24</span><span class="event-name">Intl. Self Care Day</span></li>
+                    <li class="event-item"><span class="event-date">26</span><span class="event-name">ADA Anniversary</span></li>
                 </ul>
             </div>
 
@@ -988,7 +921,7 @@
                 </div>
                 <ul class="event-list">
                     <li class="event-item highlight-row"><span class="event-date">07</span><span class="event-name highlight">Labor Day</span></li>
-                    <li class="event-item"><span class="event-date">10</span><span class="event-name">Suicide Prevention</span></li>
+                    <li class="event-item"><span class="event-date">11</span><span class="event-name">Patriot Day</span></li>
                     <li class="event-item"><span class="event-date">15</span><span class="event-name">Democracy Day</span></li>
                     <li class="event-item"><span class="event-date">18</span><span class="event-name">Equal Pay Day</span></li>
                     <li class="event-item"><span class="event-date">21</span><span class="event-name">Intl. Peace Day</span></li>
@@ -1008,7 +941,7 @@
                     <li class="event-item"><span class="event-date">11</span><span class="event-name">Coming Out Day</span></li>
                     <li class="event-item"><span class="event-date">12</span><span class="event-name">Indigenous Peoples</span></li>
                     <li class="event-item"><span class="event-date">16</span><span class="event-name">World Food Day</span></li>
-                    <li class="event-item highlight-row"><span class="event-date">31</span><span class="event-name highlight">Halloween / Diwali</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">31</span><span class="event-name highlight">Halloween</span></li>
                 </ul>
             </div>
 
@@ -1019,8 +952,8 @@
                     <div class="month-topic">Diabetes / Climate</div>
                 </div>
                 <ul class="event-list">
-                    <li class="event-item highlight-row"><span class="event-date">03</span><span class="event-name highlight">US Elections</span></li>
-                    <li class="event-item highlight-row"><span class="event-date">11</span><span class="event-name highlight">Veterans Day / COP</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">03</span><span class="event-name highlight">US Election Day</span></li>
+                    <li class="event-item highlight-row"><span class="event-date">11</span><span class="event-name highlight">Veterans Day</span></li>
                     <li class="event-item"><span class="event-date">13</span><span class="event-name">World Kindness</span></li>
                     <li class="event-item"><span class="event-date">14</span><span class="event-name">World Diabetes Day</span></li>
                     <li class="event-item highlight-row"><span class="event-date">26</span><span class="event-name highlight">Thanksgiving</span></li>
@@ -1036,7 +969,7 @@
                 </div>
                 <ul class="event-list">
                     <li class="event-item"><span class="event-date">01</span><span class="event-name">World AIDS Day</span></li>
-                    <li class="event-item"><span class="event-date">03</span><span class="event-name">Persons w/ Disabilities</span></li>
+                    <li class="event-item"><span class="event-date">04</span><span class="event-name">Hanukkah Begins</span></li>
                     <li class="event-item"><span class="event-date">10</span><span class="event-name">Human Rights Day</span></li>
                     <li class="event-item"><span class="event-date">24</span><span class="event-name">Christmas Eve</span></li>
                     <li class="event-item highlight-row"><span class="event-date">25</span><span class="event-name highlight">Christmas Day</span></li>
@@ -1059,51 +992,48 @@
     </div>
 
     <script>
-        // Calendar Events Data
+        // Calendar Events Data - Updated for 2026
         const calendarEvents = [
             // January
             { date: '2026-01-01', title: "New Year's Day", description: 'Cervical Health Awareness Month' },
             { date: '2026-01-06', title: 'CES Begins', description: 'Consumer Electronics Show' },
             { date: '2026-01-19', title: 'MLK Jr. Day', description: 'Martin Luther King Jr. Day' },
             { date: '2026-01-22', title: 'Sundance Film Festival', description: 'Film Festival Begins' },
-            { date: '2026-01-25', title: 'Lunar New Year', description: 'Year of the Horse' },
             { date: '2026-01-27', title: 'International Holocaust Remembrance Day', description: 'Memorial Day' },
             
             // February
             { date: '2026-02-04', title: 'World Cancer Day', description: 'Black History Month' },
-            { date: '2026-02-06', title: 'Winter Olympics Start', description: 'Milano Cortina 2026' },
+            { date: '2026-02-06', title: 'Winter Olympics Opening', description: 'Milano Cortina 2026' },
             { date: '2026-02-08', title: 'Super Bowl LX', description: 'NFL Championship' },
-            { date: '2026-02-11', title: 'International Day of Women and Girls in Science', description: 'STEM Awareness' },
             { date: '2026-02-14', title: "Valentine's Day", description: 'Day of Love' },
             { date: '2026-02-16', title: "Presidents' Day", description: 'Federal Holiday' },
+            { date: '2026-02-17', title: "Lunar New Year", description: 'Year of the Horse' },
+            { date: '2026-02-17', title: "Ramadan Begins", description: 'Subject to sighting' },
             
             // March
             { date: '2026-03-08', title: "International Women's Day", description: "Women's History Month" },
-            { date: '2026-03-09', title: 'SXSW Begins', description: 'South by Southwest Festival' },
-            { date: '2026-03-14', title: 'Pi Day', description: 'Mathematics Celebration' },
+            { date: '2026-03-13', title: 'SXSW Begins', description: 'South by Southwest Festival (Est)' },
             { date: '2026-03-17', title: "St. Patrick's Day", description: 'Irish Heritage' },
+            { date: '2026-03-19', title: 'Eid al-Fitr', description: 'End of Ramadan (Approx)' },
             { date: '2026-03-20', title: 'Spring Equinox', description: 'First Day of Spring' },
-            { date: '2026-03-22', title: 'World Water Day', description: 'Water Conservation' },
             
             // April
+            { date: '2026-04-01', title: 'Passover Begins', description: 'Jewish Holiday' },
             { date: '2026-04-02', title: 'World Autism Awareness Day', description: 'Autism Awareness Month' },
             { date: '2026-04-05', title: 'Easter Sunday', description: 'Christian Holiday' },
             { date: '2026-04-07', title: 'World Health Day', description: 'WHO Initiative' },
             { date: '2026-04-15', title: 'Tax Day', description: 'US Tax Deadline' },
             { date: '2026-04-22', title: 'Earth Day', description: 'Environmental Awareness' },
-            { date: '2026-04-23', title: 'Passover Ends', description: 'Jewish Holiday' },
             
             // May
-            { date: '2026-05-01', title: 'Melanoma Monday', description: 'Mental Health Month' },
+            { date: '2026-05-04', title: 'Star Wars Day', description: 'May the 4th' },
             { date: '2026-05-05', title: 'Cinco de Mayo', description: 'Mexican Heritage' },
             { date: '2026-05-10', title: "Mother's Day", description: 'Celebrating Mothers' },
             { date: '2026-05-12', title: 'International Nurses Day', description: 'Healthcare Workers' },
             { date: '2026-05-25', title: 'Memorial Day', description: 'Federal Holiday' },
-            { date: '2026-05-31', title: 'World No Tobacco Day', description: 'Health Awareness' },
             
             // June
             { date: '2026-06-05', title: 'World Environment Day', description: 'Pride Month' },
-            { date: '2026-06-08', title: 'World Oceans Day', description: 'Ocean Conservation' },
             { date: '2026-06-11', title: 'FIFA World Cup Starts', description: 'USA, Canada, Mexico' },
             { date: '2026-06-19', title: 'Juneteenth', description: 'Federal Holiday' },
             { date: '2026-06-21', title: "Father's Day", description: 'Celebrating Fathers' },
@@ -1112,46 +1042,37 @@
             // July
             { date: '2026-07-04', title: 'Independence Day', description: 'UV Safety Month' },
             { date: '2026-07-14', title: 'Bastille Day', description: 'French National Day' },
-            { date: '2026-07-18', title: 'Nelson Mandela International Day', description: 'Human Rights' },
             { date: '2026-07-19', title: 'FIFA World Cup Final', description: 'Championship Match' },
-            { date: '2026-07-24', title: 'International Self Care Day', description: 'Wellness' },
-            { date: '2026-07-28', title: 'World Hepatitis Day', description: 'Health Awareness' },
+            { date: '2026-07-26', title: 'ADA Anniversary', description: 'Disability Independence' },
             
             // August
             { date: '2026-08-09', title: 'International Day of Indigenous Peoples', description: 'Immunization Month' },
             { date: '2026-08-12', title: 'International Youth Day', description: 'Youth Empowerment' },
             { date: '2026-08-19', title: 'World Humanitarian Day', description: 'Aid Workers' },
-            { date: '2026-08-21', title: 'Senior Citizens Day', description: 'Elder Care' },
             { date: '2026-08-26', title: "Women's Equality Day", description: 'Equal Rights' },
-            { date: '2026-08-31', title: 'International Overdose Awareness Day', description: 'Drug Prevention' },
             
             // September
             { date: '2026-09-07', title: 'Labor Day', description: 'Childhood Obesity Month' },
-            { date: '2026-09-10', title: 'World Suicide Prevention Day', description: 'Mental Health' },
+            { date: '2026-09-11', title: 'Patriot Day', description: 'Remembrance' },
             { date: '2026-09-15', title: 'International Day of Democracy', description: 'Civic Engagement' },
-            { date: '2026-09-18', title: 'Equal Pay Day', description: 'Wage Equality' },
             { date: '2026-09-21', title: 'International Day of Peace', description: 'World Peace' },
-            { date: '2026-09-29', title: 'World Heart Day', description: 'Cardiovascular Health' },
             
             // October
             { date: '2026-10-05', title: 'World Teachers Day', description: 'Breast Cancer Month' },
             { date: '2026-10-10', title: 'World Mental Health Day', description: 'Mental Wellness' },
-            { date: '2026-10-11', title: 'National Coming Out Day', description: 'LGBTQ+ Awareness' },
             { date: '2026-10-12', title: 'Indigenous Peoples Day', description: 'Native Heritage' },
-            { date: '2026-10-16', title: 'World Food Day', description: 'Food Security' },
-            { date: '2026-10-31', title: 'Halloween / Diwali', description: 'Celebrations' },
+            { date: '2026-10-31', title: 'Halloween', description: 'Celebrations' },
             
             // November
-            { date: '2026-11-03', title: 'US Election Day', description: 'Diabetes Month' },
+            { date: '2026-11-03', title: 'US Election Day', description: 'Diabetes Month / Midterms' },
             { date: '2026-11-11', title: 'Veterans Day', description: 'Military Service' },
-            { date: '2026-11-13', title: 'World Kindness Day', description: 'Compassion' },
             { date: '2026-11-14', title: 'World Diabetes Day', description: 'Health Awareness' },
             { date: '2026-11-26', title: 'Thanksgiving', description: 'Federal Holiday' },
             { date: '2026-11-27', title: 'Black Friday', description: 'Shopping Event' },
             
             // December
             { date: '2026-12-01', title: 'World AIDS Day', description: 'Winter Holidays' },
-            { date: '2026-12-03', title: 'International Day of Persons with Disabilities', description: 'Accessibility' },
+            { date: '2026-12-04', title: 'Hanukkah Begins', description: 'Festival of Lights' },
             { date: '2026-12-10', title: 'Human Rights Day', description: 'Universal Rights' },
             { date: '2026-12-24', title: 'Christmas Eve', description: 'Holiday Celebration' },
             { date: '2026-12-25', title: 'Christmas Day', description: 'Federal Holiday' },
@@ -1162,10 +1083,7 @@
         function toggleDropdown(id) {
             const dropdown = document.getElementById(id);
             const isOpen = dropdown.classList.contains('show');
-            
-            // Close all dropdowns first
             document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
-            
             if (!isOpen) {
                 dropdown.classList.add('show');
             }
@@ -1200,77 +1118,13 @@
             }, 300);
         }
 
-        // Save as PDF (using print dialog)
+        // Save as PDF
         function saveAsPDF() {
             toggleDropdown('saveDropdown');
             showToast('Select "Save as PDF" in print dialog', 'info');
             setTimeout(() => {
                 window.print();
             }, 500);
-        }
-
-        // Save as Image
-        function saveAsImage() {
-            toggleDropdown('saveDropdown');
-            showToast('Preparing image download...', 'info');
-            
-            // Using html2canvas approach - for production, include the library
-            // For now, we'll use a canvas-based approach
-            const element = document.getElementById('calendarContent');
-            
-            // Create a simple notification since html2canvas isn't loaded
-            setTimeout(() => {
-                // Alternative: Open in new window for manual screenshot
-                const newWindow = window.open('', '_blank');
-                newWindow.document.write(`
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <title>News Wise 2026 Calendar - Save as Image</title>
-                        <style>
-                            body { 
-                                font-family: Arial, sans-serif; 
-                                padding: 40px; 
-                                text-align: center;
-                                background: #f5f5f5;
-                            }
-                            .instructions {
-                                background: white;
-                                padding: 30px;
-                                border-radius: 12px;
-                                max-width: 500px;
-                                margin: 0 auto;
-                                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-                            }
-                            h2 { color: #E31837; margin-bottom: 20px; }
-                            p { color: #666; line-height: 1.6; margin: 10px 0; }
-                            .shortcut { 
-                                background: #333; 
-                                color: white; 
-                                padding: 8px 16px; 
-                                border-radius: 6px; 
-                                display: inline-block;
-                                font-family: monospace;
-                                margin: 5px;
-                            }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="instructions">
-                            <h2>📸 Save as Image</h2>
-                            <p>To save the calendar as an image:</p>
-                            <p><strong>Windows:</strong> <span class="shortcut">Win + Shift + S</span></p>
-                            <p><strong>Mac:</strong> <span class="shortcut">Cmd + Shift + 4</span></p>
-                            <p>Then select the calendar area to capture.</p>
-                            <p style="margin-top: 20px; font-size: 14px;">
-                                Or use your browser's screenshot extension for a full-page capture.
-                            </p>
-                        </div>
-                    </body>
-                    </html>
-                `);
-                showToast('Screenshot instructions opened', 'success');
-            }, 300);
         }
 
         // Generate ICS Content
@@ -1308,7 +1162,6 @@ END:VEVENT
         // Download ICS File
         function downloadICS() {
             toggleDropdown('saveDropdown');
-            
             const icsContent = generateICSContent();
             const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
             const link = document.createElement('a');
@@ -1318,193 +1171,38 @@ END:VEVENT
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(link.href);
-            
             showToast('Calendar file downloaded!', 'success');
         }
 
-        // Open Calendar Modal
-        function openCalendarModal() {
-            document.getElementById('calendarModal').classList.add('show');
-        }
-
-        // Close Calendar Modal
-        function closeCalendarModal() {
-            document.getElementById('calendarModal').classList.remove('show');
-        }
+        // Open/Close Modal
+        function openCalendarModal() { document.getElementById('calendarModal').classList.add('show'); }
+        function closeCalendarModal() { document.getElementById('calendarModal').classList.remove('show'); }
 
         // Close modal when clicking overlay
         document.getElementById('calendarModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeCalendarModal();
-            }
+            if (e.target === this) { closeCalendarModal(); }
         });
 
         // Add to Google Calendar
         function addToGoogleCalendar() {
             closeCalendarModal();
-            
-            // For multiple events, we'll open Google Calendar with instructions
-            // or add the first major event as an example
-            
-            const firstEvent = calendarEvents[0];
-            const startDate = firstEvent.date.replace(/-/g, '');
-            
-            // Create Google Calendar URL for batch import suggestion
-            const googleCalUrl = `https://calendar.google.com/calendar/r/settings/export`;
-            
-            // Show instructions and download ICS
             showToast('Downloading calendar for Google import...', 'info');
-            
             setTimeout(() => {
                 downloadICS();
-                
-                // Open instructions
+                // Instructions window
                 const instructionsWindow = window.open('', '_blank', 'width=600,height=500');
-                instructionsWindow.document.write(`
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <title>Import to Google Calendar</title>
-                        <style>
-                            body { 
-                                font-family: 'Segoe UI', Arial, sans-serif; 
-                                padding: 40px; 
-                                background: linear-gradient(135deg, #4285f4 0%, #2a6dd9 100%);
-                                min-height: 100vh;
-                                margin: 0;
-                            }
-                            .card {
-                                background: white;
-                                padding: 40px;
-                                border-radius: 16px;
-                                max-width: 500px;
-                                margin: 0 auto;
-                                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-                            }
-                            h2 { 
-                                color: #4285f4; 
-                                margin-bottom: 24px;
-                                display: flex;
-                                align-items: center;
-                                gap: 12px;
-                            }
-                            .steps { 
-                                background: #f8f9fa;
-                                padding: 24px;
-                                border-radius: 12px;
-                                margin: 20px 0;
-                            }
-                            .step {
-                                display: flex;
-                                gap: 16px;
-                                margin: 16px 0;
-                                align-items: flex-start;
-                            }
-                            .step-num {
-                                background: #4285f4;
-                                color: white;
-                                width: 28px;
-                                height: 28px;
-                                border-radius: 50%;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                font-weight: bold;
-                                flex-shrink: 0;
-                            }
-                            .step-text { color: #333; line-height: 1.5; }
-                            .btn {
-                                display: inline-block;
-                                background: #4285f4;
-                                color: white;
-                                padding: 14px 28px;
-                                border-radius: 8px;
-                                text-decoration: none;
-                                font-weight: 600;
-                                margin-top: 16px;
-                                transition: background 0.2s;
-                            }
-                            .btn:hover { background: #2a6dd9; }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="card">
-                            <h2>
-                                <svg width="32" height="32" viewBox="0 0 24 24">
-                                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                                </svg>
-                                Import to Google Calendar
-                            </h2>
-                            <div class="steps">
-                                <div class="step">
-                                    <span class="step-num">1</span>
-                                    <span class="step-text">The .ICS file has been downloaded to your computer</span>
-                                </div>
-                                <div class="step">
-                                    <span class="step-num">2</span>
-                                    <span class="step-text">Open Google Calendar in your browser</span>
-                                </div>
-                                <div class="step">
-                                    <span class="step-num">3</span>
-                                    <span class="step-text">Click the ⚙️ Settings gear icon → "Settings"</span>
-                                </div>
-                                <div class="step">
-                                    <span class="step-num">4</span>
-                                    <span class="step-text">Select "Import & Export" from the left menu</span>
-                                </div>
-                                <div class="step">
-                                    <span class="step-num">5</span>
-                                    <span class="step-text">Click "Select file from your computer" and choose the downloaded .ICS file</span>
-                                </div>
-                                <div class="step">
-                                    <span class="step-num">6</span>
-                                    <span class="step-text">Click "Import" - All 72 events will be added!</span>
-                                </div>
-                            </div>
-                            <a href="https://calendar.google.com/calendar/r/settings/export" target="_blank" class="btn">
-                                Open Google Calendar Settings →
-                            </a>
-                        </div>
-                    </body>
-                    </html>
-                `);
+                instructionsWindow.document.write(`<html><body style="font-family:sans-serif;padding:30px;text-align:center;"><h2>Import to Google Calendar</h2><p>1. The .ICS file has downloaded.</p><p>2. Open Google Calendar Settings > Import & Export.</p><p>3. Upload the file to add all 2026 events.</p></body></html>`);
             }, 500);
         }
 
         // Add to Apple Calendar
         function addToAppleCalendar() {
             closeCalendarModal();
-            showToast('Downloading calendar for Apple Calendar...', 'info');
-            
+            showToast('Downloading .ICS file...', 'info');
             setTimeout(() => {
                 downloadICS();
-                showToast('Double-click the .ICS file to add to Apple Calendar', 'success');
             }, 300);
         }
-
-        // Keyboard shortcuts
-        document.addEventListener('keydown', function(e) {
-            // Escape to close modal
-            if (e.key === 'Escape') {
-                closeCalendarModal();
-                document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
-            }
-            
-            // Ctrl/Cmd + P for print
-            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
-                e.preventDefault();
-                handlePrint();
-            }
-            
-            // Ctrl/Cmd + S for save
-            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-                e.preventDefault();
-                saveAsPDF();
-            }
-        });
     </script>
 </body>
 </html>
